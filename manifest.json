@@ -1,0 +1,9 @@
+{
+    "name": "Relay",
+    "version_number": "1.0.0",
+    "website_url": "https://github.com/headclef/Repo-Relay",
+    "description": "Carries the stats R.E.P.O. simulates on the host, so Grab Strength, Tumble Launch, Throw and Tumble Wings can finally apply while you are a co-op client.",
+    "dependencies": [
+        "BepInEx-BepInExPack-5.4.2100"
+    ]
+}
