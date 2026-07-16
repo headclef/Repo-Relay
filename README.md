@@ -23,7 +23,29 @@ Settings are in `BepInEx/config/headclef.Relay.cfg` or in the **in-game mod conf
 |-----|---------|-------------|
 | Enabled | `false` | Turn the bridge on. Needed on **both** machines — yours and the host's. |
 
-**Both you and the host must run Relay with this on.** Against a host without it, nothing happens and nothing breaks — you simply keep the vanilla behaviour for those four stats.
+**Both you and the host must run Relay with this on.** This is the single most common reason it "doesn't work": the bridge is a conversation, and it takes two. Against a host without it, nothing happens and nothing breaks — you simply keep the vanilla behaviour for those four stats.
+
+The switch takes effect immediately, but **turn it on before you connect** if you want to be sure it is not the cause of a connection problem — that is the path worth testing (see below).
+
+### Coming from Improve 1.1.9?
+
+Improve 1.1.9 carried this bridge itself, with its own switch. **That setting is gone and is not migrated.** If you had it on, turn Relay's on instead:
+
+| | Improve 1.1.9 | Relay 1.0.0 |
+|---|---|---|
+| File | `headclef.Improve.cfg` | `headclef.Relay.cfg` |
+| Key | `Host-Simulated Stat Bridge` | `Enabled` |
+
+Nothing warns you — a bridge you had switched on simply stops working until you switch this one on.
+
+### If it is not working
+
+| Symptom | Cause |
+|---|---|
+| Nothing changes as a client | Switch off on your side, or the host's — check both |
+| Berserk refuses to activate | Same thing; the log line says which half is missing |
+| The force works, the damage does not scale | [Character Stats](https://github.com/headclef/Repo-CharacterStats) is not installed — see Requirements |
+| Nothing at all, no log lines | Host is not running Relay; nothing is listening |
 
 ### Why it is off by default
 
@@ -41,6 +63,11 @@ Relay only touches the network **from inside a running level**, twice a second, 
 1. Install via **Thunderstore** (recommended) — it comes with Improve and Berserk automatically.
 2. Or manually: place `Relay.dll` into your `BepInEx/plugins` folder.
 3. Launch the game — the config file is generated on first run.
+4. **Turn it on** if you want it: `[Multiplayer]` → `Enabled = true`, on your machine *and* the host's. It does nothing until you do.
+
+**Improve 1.2.0+ and Berserk 1.1.0+ will not load without Relay** — it is a hard dependency for both. Installing them through Thunderstore pulls it in for you.
+
+> **Note for the host:** you need Relay too, with the switch on, even if you personally do not care about the feature. The whole point is that clients cannot reach these stats without you — you are the one who applies them.
 
 ## Multiplayer
 
